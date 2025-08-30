@@ -76,6 +76,8 @@ public:
                   int n_sym,
                   const std::vector<gr_complex>& initial_taps = std::vector<gr_complex>(),
                   const std::vector<tag_t>& tags = std::vector<tag_t>()) override;
+          // override 是一个关键字，用于显式声明一个成员函数是重写（覆盖）了父类中的虚函数。
+          // 因此ofdm_equalizer_base中定义的equzlize虚函数，在这里被实现了。
 
     /*
      * \param fft_len FFT length

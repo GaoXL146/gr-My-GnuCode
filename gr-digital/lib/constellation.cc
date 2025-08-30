@@ -121,6 +121,8 @@ std::vector<gr_complex> constellation::map_to_points_v(unsigned int value)
     return points_v;
 }
 
+
+// 该函数的作用是计算接收样本与星座图中指定索引的参考点之间的距离（更准确地说是距离的平方和），是解调过程中 “符号判决” 的核心计算步骤。
 float constellation::get_distance(unsigned int index, const gr_complex* sample)
 {
     float dist = 0;

@@ -29,16 +29,18 @@ outputs:
     vlen: ${ vlen }
 
 asserts:
-- ${ vlen >= 1 }
+- ${ vlen >= 1 }   # 可不写
 
 templates:
     imports: from gnuradio import blocks
     make: blocks.nlog10_ff(${n}, ${vlen}, ${k})
 
+
+# 系统会自动加，可不写
 cpp_templates:
     includes: ['#include <gnuradio/blocks/nlog10_ff.h>']
     declarations: 'blocks::nlog10_ff::sptr ${id};'
-    make: 'this->${id} = blocks::nlog10_ff::make(${n}, ${vlen}, ${k});'
+    make: 'this->${id} = blocks::nlog10_ff::make(${n}, ${vlen}, ${k});'   
 
 
 file_format: 1

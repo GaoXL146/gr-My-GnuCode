@@ -31,17 +31,23 @@ protected:
 public:
     typedef std::shared_ptr<ofdm_equalizer_base> sptr;
 
+// 这个爸爸定义了4个纯虚函数
+
     ofdm_equalizer_base(int fft_len);
     virtual ~ofdm_equalizer_base();
 
     //! Reset the channel information state knowledge
     virtual void reset() = 0;
+    
+    // equalize()函数用作信道均衡
     //! Run the actual equalization
-    virtual void
+    virtual void                // 这里是虚拟定义，但是具体实现还是在ofdm_equalizer_simpledfe（孙子）中，注意override
     equalize(gr_complex* frame,
              int n_sym,
              const std::vector<gr_complex>& initial_taps = std::vector<gr_complex>(),
              const std::vector<tag_t>& tags = std::vector<tag_t>()) = 0;
+    
+    //get_channel_state()函数用作信道估计
     //! Return the current channel state
     virtual void get_channel_state(std::vector<gr_complex>& taps) = 0;
     int fft_len() { return d_fft_len; };

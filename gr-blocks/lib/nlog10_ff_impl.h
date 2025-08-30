@@ -18,7 +18,7 @@ namespace blocks {
 
 class BLOCKS_API nlog10_ff_impl : public nlog10_ff
 {
-    const float d_n_log2_10;
+    const float d_n_log2_10;   // 默认私有
     const float d_10_k_n;
     const size_t d_vlen;
 

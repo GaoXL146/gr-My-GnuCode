@@ -32,6 +32,7 @@ private:
     int d_state;                            //!< Current read state
     int d_curr_payload_len;                 //!< Length of the next payload (symbols)
     int d_curr_payload_offset;              //!< Offset of the next payload (symbols)
+    //int d_next_trigger_offset;              // 西电
     std::vector<pmt::pmt_t>
         d_payload_tag_keys; //!< Temporary buffer for PMTs that go on the payload (keys)
     std::vector<pmt::pmt_t> d_payload_tag_values; //!< Temporary buffer for PMTs that go

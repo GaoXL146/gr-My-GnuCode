@@ -39,7 +39,7 @@ ofdm_equalizer_1d_pilots::ofdm_equalizer_1d_pilots(
       d_symbols_skipped(symbols_skipped),
       d_pilot_carr_set(pilot_carriers.empty() ? 0
                                               : symbols_skipped % pilot_carriers.size()),
-      d_channel_state(fft_len, gr_complex(1, 0))
+      d_channel_state(fft_len, gr_complex(1, 0))        // 注意base的儿子ld_pilots实现了channel_state
 {
     int fft_shift_width = 0;
     if (input_is_shifted) {
